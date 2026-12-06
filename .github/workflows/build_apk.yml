@@ -9,23 +9,21 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build APK
+        id: build
+        uses: flet-dev/flet-build-action@v1
         with:
-          python-version: "3.12"
-      - uses: actions/setup-java@v4
-        with:
-          distribution: "temurin"
-          java-version: "17"
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-      - uses: android-actions/setup-android@v3
-      - name: Install Flet CLI
-        run: pip install "flet[all]"
-      - name: Build Android APK
-        run: flet build apk --yes --verbose
-      - uses: actions/upload-artifact@v4
+          target: apk
+          runner-python-version: "3.14"
+          bundled-python-version: "3.14"
+          build-number: ${{ github.run_number }}
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: aj-ai-android-apk
-          path: build/apk/*.apk
+          path: ${{ steps.build.outputs.archive-path }}
+          if-no-files-found: error
