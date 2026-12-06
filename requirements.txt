@@ -1,0 +1,6 @@
+flet[all]>=1.1.0
+requests>=2.31
+edge-tts>=7.0
+pypdf>=5.0
+psutil>=5.9
+keyring>=24

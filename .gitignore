@@ -1,0 +1,9 @@
+.venv/
+venv/
+build/
+__pycache__/
+*.pyc
+data/*.db
+data/.keys.json
+data/settings.json
+.DS_Store
